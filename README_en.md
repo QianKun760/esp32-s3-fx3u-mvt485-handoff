@@ -28,12 +28,12 @@
 ## 3. Slave 1: Weight Sensor (MVT-485) Communication
 > Full protocol manual and PC configuration tool are included in [MVT-485.zip](./MVT-485.zip) (`MVT-485协议手册v0.002.pdf` and `MVT-485说明书.pdf`). Calibration and basic parameters are pre-configured via the PC tool; the MCU only needs to read weight/status (and optionally send zeroing commands).
 
-* **Configured Parameters**: Slave Address = `1`, Baud Rate = `38400`, Frame Format = `8-N-1`, **Decimal Places = `1`**
+* **Configured Parameters**: Slave Address = `1`, Baud Rate = `38400`, Frame Format = `8-N-1`, **Decimal Places = `0`**
 * **1. Read Real-Time Weight & Status (Recommended: Read 3 Holding Registers in one request)**:
   * Function Code: `0x03`, Start Address: `0x0000`, Quantity: `3`
   * Request Frame: `01 03 00 00 00 03 05 CB`
   * Response Data Parsing (6 bytes total):
-    * **Registers `0–1` (first 4 bytes)**: Real-time weight as a **32-bit signed integer (two's complement), Big-Endian (high word first, high byte first)**. The raw value has no decimal point; since Decimal Places = `1`, **Actual Weight = `Raw Integer / 10.0`** (e.g., `1235` represents `123.5`).
+    * **Registers `0–1` (first 4 bytes)**: Real-time weight as a **32-bit signed integer (two's complement), Big-Endian (high word first, high byte first)**. Since Decimal Places = `0`, **the raw integer directly represents the actual weight** (e.g., `1000` represents `1000 g`).
     * **Register `2` (last 2 bytes)**: Status Flags
       * `bit0 = 1`: Stable (recommended condition for valid weight reading)
       * `bit1 = 1`: Overload (raise alarm; do not treat as valid weight)
