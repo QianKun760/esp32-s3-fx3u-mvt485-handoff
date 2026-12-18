@@ -27,6 +27,8 @@
 
 ## 3. Slave 1: Weight Sensor (MVT-485) Communication
 > Full protocol manual and PC configuration tool are included in [MVT-485.zip](./MVT-485.zip) (`MVT-485协议手册v0.002.pdf` and `MVT-485说明书.pdf`). Calibration and basic parameters are pre-configured via the PC tool; the MCU only needs to read weight/status (and optionally send zeroing commands).
+>
+> **On-Site Zeroing / Tare Note**: The conveyor belt mounted on the scale weighs approximately **10 kg**. Because local gravitational acceleration varies by geographic region, before connecting to the RS485 bus on site, please open the PC software (`MVT-485Pro.exe`) inside [MVT-485.zip](./MVT-485.zip) and manually **tare / zero out the empty conveyor belt** once it is stationary and the "Stable" indicator is lit (using **Zero Calibration / 零点标定** is recommended so the zero point is saved permanently).
 
 * **Configured Parameters**: Slave Address = `1`, Baud Rate = `38400`, Frame Format = `8-N-1`, **Decimal Places = `0`**
 * **1. Read Real-Time Weight & Status (Recommended: Read 3 Holding Registers in one request)**:
